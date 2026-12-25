@@ -87,19 +87,64 @@ The S3 bucket was kept private to prevent direct public access.
 - **Distribution Status:** Enabled
 - **Billing Plan:** Free
 
-## 7. S3 Bucket Policy and Access Control
+## 7. IAM and S3 Bucket Policy Documentation
 
-The S3 bucket policy grants CloudFront permission to read objects from the private S3 bucket.
+### Access Control Approach
 
-**Key policy elements:**
+This project uses Amazon S3 Bucket Policy with CloudFront Origin Access Control (OAC) to securely access objects stored in the private S3 bucket.
 
-- **Principal:** `cloudfront.amazonaws.com`
-- **Action:** `s3:GetObject`
-- **Resource:** Objects inside the project S3 bucket
-- **Condition:** `AWS:SourceArn` restricts access to the specified CloudFront distribution.
+No public read access was granted to the S3 bucket.
 
-This follows the principle of least privilege by limiting object access to the designated CloudFront distribution.
+### Policy Details
 
+| Policy Attribute | Configuration |
+|---|---|
+| Policy Type | S3 Bucket Policy |
+| Principal | cloudfront.amazonaws.com |
+| Effect | Allow |
+| Action | s3:GetObject |
+| Resource | S3 bucket objects |
+| Condition | AWS:SourceArn |
+| Access Method | CloudFront OAC |
+
+### Policy Purpose
+
+- Allows CloudFront to retrieve objects from the S3 bucket.
+- Restricts access to the specified CloudFront distribution.
+- Keeps the S3 bucket private.
+- Prevents unrestricted public object access.
+- Follows the principle of least privilege.
+
+### Bucket Policy JSON
+
+The following policy represents the access-control configuration. Replace the placeholders with the exact values from the AWS console before treating it as the final deployed policy.
+
+```json
+{
+  "Version": "2008-10-17",
+  "Id": "PolicyForCloudFrontPrivateContent",
+  "Statement": [
+    {
+      "Sid": "AllowCloudFrontServicePrincipal",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "cloudfront.amazonaws.com"
+      },
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::YOUR-BUCKET-NAME/*",
+      "Condition": {
+        "ArnLike": {
+          "AWS:SourceArn": "YOUR-CLOUDFRONT-DISTRIBUTION-ARN"
+        }
+      }
+    }
+  ]
+}
+```
+
+### Security Outcome
+
+CloudFront can access the S3 objects through OAC, while direct public access to the S3 bucket remains blocked.
 ## 8. Deployment Steps
 
 1. Created an Amazon S3 bucket in the Mumbai region.

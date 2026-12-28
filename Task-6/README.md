@@ -108,3 +108,45 @@ flowchart TB
 | Internet Gateway | 1 |
 | NAT Gateways | 0 |
 | Security Groups | 3 |
+
+## 9. Practical Implementation Evidence
+
+### 9.1 Static Website Deployment – S3 and CloudFront
+
+**Website:** https://d3h1ndyj77c0z5.cloudfront.net
+
+![Website Preview](../Task-3/Screenshots/01-Website-Local-Preview.png)
+
+![S3 HTML Upload](../Task-3/Screenshots/02-S3-HTML-Uploaded.png)
+
+![CloudFront Distribution](../Task-3/Screenshots/03-CloudFront-Distribution-Enabled.png)
+
+![Live Website Test](../Task-3/Screenshots/04-CloudFront-Website-Live-Test.png)
+
+![S3 OAC Policy](../Task-3/Screenshots/05-S3-Bucket-Poilicy-OAC.png)
+
+### 9.2 Python and Boto3 Automation
+
+![Python Script](../Task-4/Screenshots/01-Python-Script-Start.png)
+
+![Python Script Execution](../Task-4/Screenshots/04-Terminal-Execution.png)
+
+![EC2 Inventory Report](../Task-4/Screenshots/05-EC2-Inventory-Report.png)
+
+### 9.3 CloudWatch Monitoring and Alerts
+
+![CPU Alarm Configuration](../Task-5/screenshots/cpu-alarm-config.png)
+
+![CPU Alarm Triggered](../Task-5/screenshots/cpu-alarm-in-alarm.png)
+
+![CPU Alert Email](../Task-5/screenshots/cpu-alert-email.png)
+
+![Cost Alarm Configuration](../Task-5/screenshots/cost-alarm-config.png)
+
+![Cost Alert Email](../Task-5/screenshots/cost-alert-email.png)
+
+### 9.4 AWS Infrastructure Documentation
+
+[View Infrastructure Map PDF](../Task-2/Infrastructure-map.pdf)
+
+[View Task 2 Screenshots](../Task-2/Screenshots/)

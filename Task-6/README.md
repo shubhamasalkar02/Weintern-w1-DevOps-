@@ -63,3 +63,48 @@ Successfully completed the Week 1 DevOps practical activities and gained hands-o
 ## Technologies Used
 
 `AWS` `IAM` `VPC` `EC2` `S3` `CloudFront` `Python` `Boto3` `CloudWatch` `SNS`
+## 8. AWS Infrastructure Architecture
+
+The following diagram represents the existing AWS infrastructure discovered in the Mumbai region (`ap-south-1`).
+
+### Infrastructure Map
+
+```mermaid
+flowchart TB
+    AWS["AWS Account"]
+    VPC["Default VPC"]
+
+    AWS --> VPC
+
+    VPC --> AZ1["Availability Zone: ap-south-1a"]
+    VPC --> AZ2["Availability Zone: ap-south-1b"]
+    VPC --> AZ3["Availability Zone: ap-south-1c"]
+
+    AZ1 --> S1["Subnet 1"]
+    AZ2 --> S2["Subnet 2"]
+    AZ3 --> S3["Subnet 3"]
+
+    VPC --> RT["Route Table"]
+    VPC --> IGW["Internet Gateway"]
+    VPC --> SG["3 Security Groups"]
+
+    VPC -.-> NAT["NAT Gateway: Not Found"]
+```
+
+**Note:** Exact route table associations and routing entries require further verification.
+
+### Detailed Infrastructure Documentation
+
+[View AWS Infrastructure Map (PDF)](../Task-2/Infrastructure-map.pdf)
+
+### Infrastructure Summary
+
+| Component | Count |
+|---|---:|
+| VPC | 1 |
+| Availability Zones | 3 |
+| Subnets | 3 |
+| Route Tables | 1 |
+| Internet Gateway | 1 |
+| NAT Gateways | 0 |
+| Security Groups | 3 |

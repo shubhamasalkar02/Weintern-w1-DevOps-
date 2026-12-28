@@ -31,7 +31,7 @@ compute costs, and exports the inventory into a CSV report.
 ## Project Structure
 
 ```text
-Task-05-Python-Boto3-Automation/
+Task-4-Python-Boto3-Automation/
 │
 ├── ec2_cost_report.py
 ├── ec2_inventory_report.csv

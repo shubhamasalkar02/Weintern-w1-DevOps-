@@ -113,8 +113,6 @@ flowchart TB
 
 ### 9.1 Static Website Deployment – S3 and CloudFront
 
-**Website:** https://d3h1ndyj77c0z5.cloudfront.net
-
 ![Website Preview](../Task-3/Screenshots/01-Website-Local-Preview.png)
 
 ![S3 HTML Upload](../Task-3/Screenshots/02-S3-HTML-Uploaded.png)

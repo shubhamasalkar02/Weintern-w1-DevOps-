@@ -146,7 +146,6 @@ The following logical relationships describe the infrastructure:
 The infrastructure architecture diagram is included in this repository.
 
 | File | Description |
-
 |---|---|
 | `Infrastructure-Map.pdf` | PDF version for review and presentation |
 
